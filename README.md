@@ -6,8 +6,15 @@ A file and memory cache that Kodi add-ons share. Fork of [sualfred/script.module
 
 ## Install
 
-1. Download [script.module.simplecache-3.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repo/zips/script.module.simplecache/script.module.simplecache-3.0.0.zip).
-2. In Kodi: **Add-ons → Install from zip file** and pick the download (Kodi needs **Unknown sources** switched on).
+In Kodi, switch **Unknown sources** on first.
+
+**From the repository (Kodi can then update it):**
+
+1. Download [repository.simplecache-1.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repository.simplecache-1.0.0.zip).
+2. **Add-ons → Install from zip file** and pick the download.
+3. **Install from repository → Simple Cache Repository → Modules → Simple Cache Module**, then pick the version from this repository.
+
+**Or the add-on alone:** download [script.module.simplecache-3.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repo/zips/script.module.simplecache/script.module.simplecache-3.0.0.zip) and use **Install from zip file**.
 
 The add-on has no settings. A higher official version would replace this build.
 
@@ -25,6 +32,7 @@ Usage for add-on developers is in the [add-on's README](repo/script.module.simpl
 
 ```
 repo/script.module.simplecache/   # add-on source
+repo/repository.simplecache/       # repository add-on
 repo/zips/                        # installable zip, addons.xml and its md5
 _repo_generator.py                # builds the zips folder
 ```
