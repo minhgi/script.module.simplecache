@@ -2,6 +2,14 @@
 
 [![Codacy Badge](https://api.codacy.com/project/badge/Grade/5e223503667f4a35a791d140f2cb6285)](https://www.codacy.com/app/m-vanderveldt/script-module-simplecache?utm_source=github.com&utm_medium=referral&utm_content=marcelveldt/script.module.simplecache&utm_campaign=badger)
 
+## About this fork
+
+Version 3.0.0 is based on [sualfred/script.module.simplecache](https://github.com/sualfred/script.module.simplecache) 2.0.2. Changes, all in `lib/simplecache.py`:
+
+- Fixed crashes and hangs on close, on a busy or unopenable database and on failed cleanups. The database is deleted only when it is really damaged.
+- Faster: database connections are reused, WAL mode, saves are written in the background, popular items are preloaded once per Kodi session.
+- The cache size follows use: items not read or saved for 30 days are removed, and the database is capped at 1% of free space (20 to 200 MB). `pvr_artwork.*` items are never removed by these two rules.
+
 A simple object cache for Kodi addons
 
 
