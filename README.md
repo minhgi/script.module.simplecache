@@ -8,13 +8,11 @@ A file and memory cache that Kodi add-ons share. Fork of [sualfred/script.module
 
 In Kodi, switch **Unknown sources** on first.
 
-**From the repository (Kodi can then update it):**
+**1. The add-on:** download [script.module.simplecache-3.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repo/zips/script.module.simplecache/script.module.simplecache-3.0.0.zip) and use **Add-ons → Install from zip file**.
 
-1. Download [repository.simplecache-1.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repository.simplecache-1.0.0.zip).
-2. **Add-ons → Install from zip file** and pick the download.
-3. **Install from repository → Simple Cache Repository → Modules → Simple Cache Module**, then pick the version from this repository.
+**2. The repository (for later versions):** download [repository.simplecache-1.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repository.simplecache-1.0.0.zip) and install it the same way.
 
-**Or the add-on alone:** download [script.module.simplecache-3.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repo/zips/script.module.simplecache/script.module.simplecache-3.0.0.zip) and use **Install from zip file**.
+Kodi does not list script modules when you browse a repository, and it does not update a module installed from a zip on its own. To have updates come from this repository, open **Settings → System → Add-ons → Manage dependencies → Simple Cache Module → Versions** and pick the version from **Simple Cache Repository**.
 
 The add-on has no settings. A higher official version would replace this build.
 
