@@ -16,7 +16,7 @@
             <icon>icon.png</icon>
         </assets>
     </extension>
-</addon><addon id="script.module.simplecache" name="Simple Cache Module" version="3.0.0" provider-name="sualfred">
+</addon><addon id="script.module.simplecache" name="Simple Cache Module" version="3.0.1" provider-name="sualfred">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
     </requires>

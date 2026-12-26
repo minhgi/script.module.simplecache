@@ -2,13 +2,13 @@
 
 A file and memory cache that Kodi add-ons share. Fork of [sualfred/script.module.simplecache](https://github.com/sualfred/script.module.simplecache) 2.0.2, licensed Apache 2.0.
 
-**Current version:** `3.0.0`
+**Current version:** `3.0.1`
 
 ## Install
 
 In Kodi, switch **Unknown sources** on first.
 
-**1. The add-on:** download [script.module.simplecache-3.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repo/zips/script.module.simplecache/script.module.simplecache-3.0.0.zip) and use **Add-ons → Install from zip file**.
+**1. The add-on:** download [script.module.simplecache-3.0.1.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repo/zips/script.module.simplecache/script.module.simplecache-3.0.1.zip) and use **Add-ons → Install from zip file**.
 
 **2. The repository (for later versions):** download [repository.simplecache-1.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repository.simplecache-1.0.0.zip) and install it the same way.
 
@@ -17,6 +17,12 @@ Kodi does not list script modules when you browse a repository, and it does not 
 The add-on has no settings. A higher official version would replace this build.
 
 ## Changes
+
+3.0.1:
+
+- Preload now picks up items that are read once a day, also when Kodi restarts daily. In 3.0.0 it never did.
+- Preload ranks items by how often and how recently they were read.
+- An item's read is noted at most once every 7 days while Kodi keeps running, so short add-on calls are faster.
 
 3.0.0 changes `lib/simplecache.py` and the version number, compared with 2.0.2:
 

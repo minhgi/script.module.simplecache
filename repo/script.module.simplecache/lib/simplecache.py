@@ -26,6 +26,7 @@ OPTIONS = {"reuse": True, "wal": True, "lazy_write": True, "size_min_mb": 20, "s
 KEEP_PREFIXES = ("pvr_artwork.",)
 DAY = 86400
 UNUSED_DAYS = 30  # not read or saved for this long: removed at cleanup
+RECORD_DAYS = 7  # a read is noted for the database at most this often per item and Kodi session
 CLOCK_FLOOR = 1798070400  # 2026-12-24: an earlier clock is not set yet (boxes without a battery clock)
 CLEAN_PROP = "simplecache.clean.lastexecuted"
 WRITE_SQL = "INSERT OR REPLACE INTO simplecache( id, expires, data, checksum) VALUES (?, ?, ?, ?)"
@@ -443,9 +444,11 @@ class _Store(object):
                 conn = self.connection(False)
                 rows = conn.execute(
                     "SELECT s.id, s.expires, s.data, s.checksum FROM simplecache s "
-                    "JOIN simplecache_usage u ON u.id = s.id WHERE u.hits >= 2 AND s.expires > ? "
-                    "AND length(s.data) <= 65536 ORDER BY u.hits DESC, u.last_used DESC LIMIT 100",
-                    (now,)).fetchall() if conn is not None else []
+                    "JOIN simplecache_usage u ON u.id = s.id WHERE u.hits >= 1 AND s.expires > ? "
+                    "AND length(s.data) <= 65536 "
+                    # often and recently used: the read count divided by (age in weeks + 1)
+                    "ORDER BY u.hits / (1.0 + MAX(? - u.last_used, 0) / 604800.0) DESC, u.last_used DESC LIMIT 100",
+                    (now, now)).fetchall() if conn is not None else []
             window = xbmcgui.Window(10000)
             total = loaded = 0
             for key, expires, data, checksum in rows:
@@ -459,7 +462,7 @@ class _Store(object):
             with self.locks[True]:
                 conn = self.connection(True)
                 if conn is not None:
-                    conn.execute("UPDATE simplecache_usage SET hits = hits / 2 WHERE hits > 0")
+                    conn.execute("UPDATE simplecache_usage SET hits = (hits + 1) / 2 WHERE hits > 0")
             _log("Preloaded %s items in %d ms" % (loaded, (time.monotonic() - started) * 1000), xbmc.LOGDEBUG)
         except Exception as error:
             _log("preload skipped: %s" % error)
@@ -593,7 +596,8 @@ class SimpleCache(object):
             # db cache
             _STORE.put(endpoint, (expires, text, checksum))
             # a save records the last use itself
-            self._win.setProperty("simplecache.used.%s" % endpoint, str(int(time.time()) // DAY))
+            # a save is noted now; the next day's read is noted again, as in 3.0.0
+            self._win.setProperty("simplecache.used.%s" % endpoint, str(int(time.time()) // DAY - RECORD_DAYS + 1))
         finally:
             # remove this task from list
             self._busy_tasks.remove(task_name)
@@ -643,11 +647,14 @@ class SimpleCache(object):
         return json.loads(text) if json_data or self.data_is_json else eval(text)
 
     def _used(self, endpoint):
-        today = str(int(time.time()) // DAY)
+        today = int(time.time()) // DAY
         name = "simplecache.used.%s" % endpoint
-        first = self._win.getProperty(name) != today
+        try:
+            first = not 0 <= today - int(self._win.getProperty(name)) < RECORD_DAYS
+        except ValueError:
+            first = True
         if _STORE.used(endpoint, first) and first:
-            self._win.setProperty(name, today)
+            self._win.setProperty(name, str(today))
 
     def _get_db_cache(self, endpoint, checksum, cur_time, json_data):
         '''get cache data from a waiting save or from the sqllite _database'''
