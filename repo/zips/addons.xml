@@ -16,10 +16,13 @@
             <icon>icon.png</icon>
         </assets>
     </extension>
-</addon><addon id="script.module.simplecache" name="Simple Cache Module" version="3.0.1" provider-name="sualfred">
+</addon><addon id="script.module.simplecache" name="Simple Cache Module" version="3.0.2" provider-name="sualfred">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
     </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
     <extension point="xbmc.python.module" library="lib" />
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Provides a simple file- and memory based cache for Kodi addons</summary>

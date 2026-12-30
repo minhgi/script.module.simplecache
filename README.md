@@ -2,21 +2,28 @@
 
 A file and memory cache that Kodi add-ons share. Fork of [sualfred/script.module.simplecache](https://github.com/sualfred/script.module.simplecache) 2.0.2, licensed Apache 2.0.
 
-**Current version:** `3.0.1`
+**Current version:** `3.0.2`
 
 ## Install
 
 In Kodi, switch **Unknown sources** on first.
 
-**1. The add-on:** download [script.module.simplecache-3.0.1.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repo/zips/script.module.simplecache/script.module.simplecache-3.0.1.zip) and use **Add-ons → Install from zip file**.
+**From the repository (recommended):**
 
-**2. The repository (for later versions):** download [repository.simplecache-1.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repository.simplecache-1.0.0.zip) and install it the same way.
+1. Download [repository.simplecache-1.0.0.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repository.simplecache-1.0.0.zip) and use **Add-ons → Install from zip file**.
+2. Open **Add-ons → Install from repository → Simple Cache Repository → Program add-ons → Simple Cache Module** and choose **Install**.
 
-Kodi does not list script modules when you browse a repository, and it does not update a module installed from a zip on its own. To have updates come from this repository, open **Settings → System → Add-ons → Manage dependencies → Simple Cache Module → Versions** and pick the version from **Simple Cache Repository**.
+If Simple Cache is already installed from somewhere else, choose **Versions** there instead and pick the version from **Simple Cache Repository**.
 
-The add-on has no settings. A higher official version would replace this build.
+**Without the repository:** download [script.module.simplecache-3.0.2.zip](https://raw.githubusercontent.com/minhgi/script.module.simplecache/main/repo/zips/script.module.simplecache/script.module.simplecache-3.0.2.zip) and use **Add-ons → Install from zip file**.
+
+Simple Cache also shows in your Program add-ons list. Opening it only shows its version: there are no settings. Other add-ons use it in the background. A higher official version would replace this build.
 
 ## Changes
+
+3.0.2:
+
+- Listed under Program add-ons, so it can be installed from the repository. The cache itself is unchanged.
 
 3.0.1:
 
